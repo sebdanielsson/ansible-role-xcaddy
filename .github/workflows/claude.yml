@@ -1,10 +1,7 @@
 ---
 name: Claude
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: {}
 
 on:
   pull_request_review_comment:
@@ -16,6 +13,10 @@ on:
 
 jobs:
   claude:
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     if: |
       (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
