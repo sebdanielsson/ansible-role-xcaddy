@@ -9,7 +9,7 @@ workflows:
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/claude.yml':
         - 'actions/checkout@v7.0.1'
-        - 'anthropics/claude-code-action@v1.0.296'
+        - 'anthropics/claude-code-action@v1.0.298'
     '.github/workflows/lint-pr.yml':
         - 'amannn/action-semantic-pull-request@v6.1.4'
     '.github/workflows/release-please.yml':
@@ -34,9 +34,9 @@ dependencies:
         repo_id: 12106931
         uses:
             - 'astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d'
-    'anthropics/claude-code-action@v1.0.296':
-        ref: 'v1.0.296'
-        commit: 'sha1-d305b0f28abc435c6c13fb5a49abec683fbfc74f'
+    'anthropics/claude-code-action@v1.0.298':
+        ref: 'v1.0.298'
+        commit: 'sha1-bbf0250c9672175517039bce8e01e0ec1dfc7b23'
         owner_id: 76263028
         repo_id: 986421638
         uses:
