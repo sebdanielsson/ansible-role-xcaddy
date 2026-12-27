@@ -1,0 +1,10 @@
+---
+- name: Uninstall
+  hosts: all
+  become: true
+  tasks:
+    - name: Apply xcaddy role (uninstall)
+      ansible.builtin.include_role:
+        name: ansible-role-xcaddy
+      vars:
+        xcaddy_state: absent

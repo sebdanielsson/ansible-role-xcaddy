@@ -16,7 +16,7 @@ This role installs Caddy using xcaddy on Linux systems. It builds a custom Caddy
 ## Requirements
 
 - A systemd init system
-- `ansible-core` >= 2.17.14
+- `ansible-core` >= 2.20
 
 Installation is deliberately distro-agnostic — there are no per-distro package paths. The role
 resolves the latest stable Go from the [go.dev release API](https://go.dev/dl/?mode=json) (or the
@@ -24,7 +24,8 @@ version pinned in `xcaddy_go_version`), installs the toolchain to `/usr/local/go
 `go install` xcaddy and build Caddy. Any systemd distro on `amd64` or `arm64` that can fetch and
 extract a tarball should work.
 
-CI runs the Molecule suite against Debian 13, Ubuntu 24.04, Fedora 43, and RHEL UBI 10 on every PR.
+CI runs the Molecule suite against Debian 13, Ubuntu 24.04 and 26.04, Fedora 44 and 45, and
+RHEL UBI 9 and 10 on every PR.
 Arch Linux and Manjaro are expected to work through the same generic path but aren't covered by the
 test matrix.
 

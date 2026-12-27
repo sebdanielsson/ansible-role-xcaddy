@@ -6,6 +6,49 @@
       "description": "Everything Renovate touches here is CI and test tooling, never role behaviour. Forcing the chore type keeps dependency bumps out of the changelog and stops them from triggering a Release Please version bump.",
       "matchPackageNames": ["*"],
       "semanticCommitType": "chore"
+    },
+    {
+      "description": "Use plain UBI tags such as 9.9, not the per-build tags such as 9.9-1798025677 that are published several times a week.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["redhat/ubi*"],
+      "allowedVersions": "/^\\d+\\.\\d+$/"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Bump the UBI minor versions in the Molecule matrix. The other images are pinned to a distro release, which is added and dropped by hand.",
+      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
+      "matchStrings": ["docker_image: (?<depName>redhat/ubi\\d+)\\s+docker_tag: \"(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Keep the yamlfmt version in the docs in step with CI.",
+      "managerFilePatterns": ["/^CONTRIBUTING\\.md$/"],
+      "matchStrings": ["(?<depName>github\\.com/google/yamlfmt)/cmd/yamlfmt@(?<currentValue>v[\\d.]+)"],
+      "datasourceTemplate": "go"
+    },
+    {
+      "customType": "regex",
+      "description": "Bump the Caddy version in the tests and docs.",
+      "managerFilePatterns": ["/^molecule/default/(converge|verify)\\.yml$/", "/^README\\.md$/", "/^defaults/main\\.yml$/"],
+      "matchStrings": [
+        "caddy_version: \"(?<currentValue>v[\\d.]+)\"",
+        "Caddy version to build \\(e\\.g\\., [\"`](?<currentValue>v[\\d.]+)[\"`]"
+      ],
+      "depNameTemplate": "github.com/caddyserver/caddy/v2",
+      "datasourceTemplate": "go"
+    },
+    {
+      "customType": "regex",
+      "description": "Bump the module version in the docs and in test stage 3. Stages 1 and 2 stay on an older version, so that stage 3 is always an upgrade.",
+      "managerFilePatterns": ["/^molecule/default/converge\\.yml$/", "/^README\\.md$/"],
+      "matchStrings": [
+        "# Stage 3:[\\s\\S]*?(?<depName>github\\.com/caddy-dns/cloudflare)@(?<currentValue>v[\\d.]+)",
+        "- hosts: webservers[\\s\\S]*?(?<depName>github\\.com/caddy-dns/cloudflare)@(?<currentValue>v[\\d.]+)"
+      ],
+      "datasourceTemplate": "go"
     }
   ]
 }
