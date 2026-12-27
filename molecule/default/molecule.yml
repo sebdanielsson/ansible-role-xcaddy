@@ -23,6 +23,7 @@ provisioner:
   name: ansible
   playbooks:
     converge: ${MOLECULE_PLAYBOOK:-converge.yml}
+    side_effect: absent.yml
   env:
     ANSIBLE_ROLES_PATH: "${MOLECULE_PROJECT_DIRECTORY}/..:${ANSIBLE_ROLES_PATH}"
 
@@ -41,5 +42,7 @@ scenario:
     - converge
     # idempotence - skipped, we test this in converge.yml Stage 2
     - verify
+    - side_effect
+    - verify verify_absent.yml
     - cleanup
     - destroy

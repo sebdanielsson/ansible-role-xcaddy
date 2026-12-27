@@ -59,7 +59,7 @@ molecule --version
 
 ## Linting
 
-CI runs two linters; run both before pushing.
+CI runs `ansible-lint`, `yamlfmt`, `markdownlint-cli2` and `zizmor`; run the linters before pushing.
 
 ### ansible-lint
 
@@ -90,27 +90,27 @@ file is not formatted.
 Check formatting (matches CI):
 
 ```sh
-go run github.com/google/yamlfmt/cmd/yamlfmt@main -conf .yamlfmt.yaml -lint
+go run github.com/google/yamlfmt/cmd/yamlfmt@v0.21.0 -conf .yamlfmt.yaml -lint
 ```
 
 Apply formatting in place:
 
 ```sh
-go run github.com/google/yamlfmt/cmd/yamlfmt@latest -conf .yamlfmt.yaml
+go run github.com/google/yamlfmt/cmd/yamlfmt@v0.21.0 -conf .yamlfmt.yaml
 ```
 
 > If you have `yamlfmt` installed on your `PATH`, you can call it directly
 > instead of via `go run`.
 
 Markdown is linted against [`.markdownlint.json`](.markdownlint.json) if you use
-a markdownlint-compatible tool/editor; it is not currently enforced in CI.
+a markdownlint-compatible tool/editor, and CI enforces it.
 
 ## Testing
 
 Tests use [Molecule](https://ansible.readthedocs.io/projects/molecule/) with the
 Docker driver. The default scenario lives in [`molecule/default/`](molecule/default/).
 
-Run the full test sequence (create → converge → verify → destroy):
+Run the full test sequence (create → converge → verify → uninstall → verify → destroy):
 
 ```sh
 molecule test
@@ -134,8 +134,8 @@ target a specific image with the same environment variables CI uses (defaults to
 
 ```sh
 MOLECULE_DOCKER_IMAGE=debian MOLECULE_DOCKER_TAG=13 molecule test
-MOLECULE_DOCKER_IMAGE=fedora MOLECULE_DOCKER_TAG=43 molecule test
-MOLECULE_DOCKER_IMAGE=redhat/ubi10 MOLECULE_DOCKER_TAG=10.1 molecule test
+MOLECULE_DOCKER_IMAGE=fedora MOLECULE_DOCKER_TAG=45 molecule test
+MOLECULE_DOCKER_IMAGE=redhat/ubi10 MOLECULE_DOCKER_TAG=latest molecule test
 ```
 
 ### What the tests cover
@@ -144,6 +144,7 @@ MOLECULE_DOCKER_IMAGE=redhat/ubi10 MOLECULE_DOCKER_TAG=10.1 molecule test
   idempotency (initial build → no-op re-run → rebuild on version change).
 - **`verify.yml`** asserts the resulting state: binary, version, modules, config,
   service status, and HTTP response.
+- **`absent.yml`** uninstalls, and **`verify_absent.yml`** asserts that nothing is left.
 
 When adding a feature, extend `converge.yml` and/or `verify.yml` so the behaviour
 is covered.

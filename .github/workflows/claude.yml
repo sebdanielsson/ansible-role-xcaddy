@@ -5,11 +5,15 @@ permissions: {}
 
 on:
   pull_request_review_comment:
-    types: [created]
+    types:
+      - created
   pull_request_review:
-    types: [submitted]
+    types:
+      - submitted
   issues:
-    types: [opened, assigned]
+    types:
+      - opened
+      - assigned
 
 jobs:
   claude:
@@ -28,6 +32,7 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Run Claude Code
         uses: anthropics/claude-code-action@v1.0.298
