@@ -60,6 +60,12 @@ molecule --version
 ## Linting
 
 CI runs `ansible-lint`, `yamlfmt`, `markdownlint-cli2` and `zizmor`; run the linters before pushing.
+`ansible-lint` and `yamlfmt` are covered below. Run the other two like this:
+
+- `npx markdownlint-cli2 "**/*.md" "#CHANGELOG.md" "#.ansible" "#.venv"` (needs [Node.js](https://nodejs.org/))
+- `uvx zizmor --offline .github`
+
+The versions CI uses are pinned in [`ci.yml`](.github/workflows/ci.yml).
 
 ### ansible-lint
 
@@ -102,8 +108,8 @@ go run github.com/google/yamlfmt/cmd/yamlfmt@v0.21.0 -conf .yamlfmt.yaml
 > If you have `yamlfmt` installed on your `PATH`, you can call it directly
 > instead of via `go run`.
 
-Markdown is linted against [`.markdownlint.json`](.markdownlint.json) if you use
-a markdownlint-compatible tool/editor, and CI enforces it.
+Markdown is linted with `markdownlint-cli2` against [`.markdownlint.json`](.markdownlint.json),
+and CI enforces it. Editors with markdownlint support pick up the same configuration.
 
 ## Testing
 
@@ -144,7 +150,9 @@ MOLECULE_DOCKER_IMAGE=redhat/ubi10 MOLECULE_DOCKER_TAG=latest molecule test
   idempotency (initial build → no-op re-run → rebuild on version change).
 - **`verify.yml`** asserts the resulting state: binary, version, modules, config,
   service status, and HTTP response.
-- **`absent.yml`** uninstalls, and **`verify_absent.yml`** asserts that nothing is left.
+- **`absent.yml`** uninstalls, and **`verify_absent.yml`** asserts that the Caddy and xcaddy binaries,
+  the systemd unit, the config and data directories, and the `caddy` user and group are gone. The Go
+  toolchain stays installed on purpose, as other applications may use it.
 
 When adding a feature, extend `converge.yml` and/or `verify.yml` so the behaviour
 is covered.

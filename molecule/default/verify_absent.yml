@@ -20,8 +20,15 @@
         key: caddy
         fail_key: false
 
+    - name: Look up the caddy group
+      ansible.builtin.getent:
+        database: group
+        key: caddy
+        fail_key: false
+
     - name: Assert everything is gone
       ansible.builtin.assert:
         that:
           - caddy_files.results | selectattr('stat.exists') | length == 0
           - not ansible_facts.getent_passwd.caddy
+          - not ansible_facts.getent_group.caddy
